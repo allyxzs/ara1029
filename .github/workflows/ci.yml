@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests, demo, example and chart (100% offline)
+        run: |
+          chmod +x bin/ara1029
+          node --test tests/*.test.ts
+          ./bin/ara1029 --version
+          ./bin/ara1029 demo
+          ./bin/ara1029 simular exemplo/cenarios-exemplo.json
+          ./bin/ara1029 grafico /tmp/grafico-1029.svg
+          diff assets/grafico.svg /tmp/grafico-1029.svg
