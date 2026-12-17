@@ -1,0 +1,28 @@
+{
+  "initialOrganicMatterPct": 2.1,
+  "initialMoisturePct": 22,
+  "months": 36,
+  "scenarios": [
+    {
+      "code": "current",
+      "coverCrop": 0.25,
+      "compostTHa": 2,
+      "tillage": 0.55,
+      "irrigationMm": 30
+    },
+    {
+      "code": "regenerative",
+      "coverCrop": 0.9,
+      "compostTHa": 10,
+      "tillage": 0.1,
+      "irrigationMm": 35
+    },
+    {
+      "code": "intensive",
+      "coverCrop": 0.05,
+      "compostTHa": 0,
+      "tillage": 0.95,
+      "irrigationMm": 55
+    }
+  ]
+}
